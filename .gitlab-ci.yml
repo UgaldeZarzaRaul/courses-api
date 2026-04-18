@@ -1,0 +1,33 @@
+stages:
+  - dev
+  - prod
+
+# ── Stage DEV (push a develop) ──────────────────────────────
+deploy_dev:
+  stage: dev
+  image: alpine:latest
+  only:
+    - develop
+  script:
+    - echo "==============================="
+    - echo "  Desplegando en ambiente DEV  "
+    - echo "==============================="
+    - echo "Branch -> develop"
+    - echo "Imagen -> python:3.11-alpine"
+    - echo "Ambiente -> DEV"
+    - echo "Estado -> OK"
+
+# ── Stage PROD (push a main) ─────────────────────────────────
+deploy_prod:
+  stage: prod
+  image: alpine:latest
+  only:
+    - main
+  script:
+    - echo "=================================="
+    - echo "  Desplegando en ambiente PROD    "
+    - echo "=================================="
+    - echo "Branch -> main"
+    - echo "Imagen -> python:3.11-alpine"
+    - echo "Ambiente -> PROD"
+    - echo "Estado -> OK"
